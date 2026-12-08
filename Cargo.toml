@@ -1,0 +1,33 @@
+[package]
+name = "cardinal-back"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["ws", "macros"] }
+base64 = "0.23.1"
+chrono = { version = "0.4", features = ["serde"] }
+dashmap = "6.2.1"
+futures-util = "0.3.34"
+getrandom = "0.3"
+hex = "0.4.3"
+hmac = "0.13.0"
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
+regex = "1.13.2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "mysql", "macros", "migrate", "chrono"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

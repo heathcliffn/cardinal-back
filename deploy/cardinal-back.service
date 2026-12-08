@@ -1,0 +1,26 @@
+[Unit]
+Description=Cardinal back end (API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=cardinal
+Group=cardinal
+EnvironmentFile=/etc/cardinal/cardinal.env
+ExecStart=/usr/local/bin/cardinal-back
+Restart=always
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
